@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SparkRush — Closed Testing Hub (15 Apps & Games)</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --surface: #131f36;
+        --surface-2: #1c2c4a;
+        --border: rgba(148, 163, 184, 0.22);
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --ok: #34d399;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 56px; }
+      .hero {
+        background: linear-gradient(135deg, #0f172a, #1e3a5f);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px 20px;
+        margin-bottom: 18px;
+      }
+      .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+      h1 {
+        margin: 0;
+        font-size: 1.65rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #38bdf8, #34d399);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .lang-btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .sub { color: #cbd5e1; font-size: 0.92rem; margin: 10px 0 14px; }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
+      .step {
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 11px 13px;
+        font-size: 0.82rem;
+      }
+      .step strong { color: var(--accent); display: block; margin-bottom: 3px; }
+      .prog-bar-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .bar { flex: 1; min-width: 180px; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+      .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); width: 0%; transition: width 0.25s ease; }
+      h2 { font-size: 1.05rem; margin: 22px 0 10px; color: #bae6fd; display: flex; align-items: center; gap: 8px; }
+      .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: border-color 0.15s ease, opacity 0.15s ease;
+      }
+      .card.done { border-color: rgba(52, 211, 153, 0.55); opacity: 0.78; }
+      .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+      .app-name { font-weight: 800; font-size: 0.98rem; }
+      .app-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+      .chk {
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 4px 9px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .chk.on { background: rgba(52, 211, 153, 0.2); border-color: var(--ok); color: var(--ok); }
+      .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .btn {
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-join { background: linear-gradient(135deg, #38bdf8, #34d399); color: #061322; }
+      .btn-play { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+      footer { text-align: center; margin-top: 28px; font-size: 0.78rem; color: var(--muted); }
+      footer a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-top">
+          <h1>SparkRush — Tester Hub</h1>
+          <button class="lang-btn" id="langToggle">PL / EN</button>
+        </div>
+        <p class="sub" id="heroSub"></p>
+        <div class="steps" id="stepsBox"></div>
+      </section>
+
+      <div class="prog-bar-wrap">
+        <strong id="progText">0 / 15</strong>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      </div>
+
+      <h2 id="hAi"></h2>
+      <div class="grid" id="gridAi"></div>
+
+      <h2 id="hGames"></h2>
+      <div class="grid" id="gridGames"></div>
+
+      <footer>
+        SparkRush Studio • <a href="mailto:robtrumedia@gmail.com">robtrumedia@gmail.com</a> •
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </footer>
+    </div>
+
+    <script>
+      const APPS_AI = [
+        { pkg: 'com.sparkrush.floorcraft3d', name: 'FloorCraft 3D', pl: 'Rzuty 2D/3D mieszkań ze szkicu + Spacer 3D', en: '2D sketch to 3D apartment + 3D walkthrough' },
+        { pkg: 'com.sparkrush.routeflow', name: 'RouteFlow AI', pl: 'Optymalizator trasy ze zdjęcia listy + Google Maps', en: 'AI photo-to-route optimizer + Google Maps' },
+        { pkg: 'com.sparkrush.studyspark', name: 'StudySpark AI', pl: 'Zdjęcie notatek → fiszki i quiz ABCD', en: 'Notes photo → flashcards & quizzes' },
+        { pkg: 'com.sparkrush.fridgechef', name: 'FridgeChef AI', pl: 'Zdjęcie lodówki → 3 szybkie przepisy + minutnik', en: 'Fridge photo → 3 quick recipes + timer' },
+        { pkg: 'com.sparkrush.voiceflow', name: 'VoiceFlow AI', pl: 'Nagraj myśl głosem → notatka i zadania AI', en: 'Voice thoughts → structured notes & tasks' },
+        { pkg: 'com.sparkrush.docsnap', name: 'DocSnap AI', pl: 'Skaner umów i pism: terminy, kwoty, pułapki', en: 'Document scanner: dates, amounts & red flags' },
+      ];
+
+      const APPS_GAMES = [
+        { pkg: 'com.mergeflow.game2048', name: 'MergeFlow 2048', pl: 'Płynne 2048 (60 FPS) z trybem Classic i Plus', en: 'Smooth 60 FPS 2048 with Classic & Plus' },
+        { pkg: 'com.cubecascade.puzzle', name: 'CubeCascade', pl: 'Układanka 60 FPS z kaskadami kostek 3D', en: '60 FPS sliding block cascade puzzle' },
+        { pkg: 'com.sparkrush.blockpop', name: 'BlockPop 8×8', pl: 'Klasyczna układanka klockowa 8×8 offline', en: 'Classic 8×8 block puzzle offline' },
+        { pkg: 'com.sparkrush.colorpour', name: 'ColorPour Sort', pl: 'Sortowanie kolorowych płynów w probówkach', en: 'Relaxing water sort glass tube puzzle' },
+        { pkg: 'com.sparkrush.zensudoku', name: 'ZenSudoku', pl: 'Sudoku 9×9: 4 poziomy, notatki i tryb nocny', en: '9×9 Sudoku with 4 levels, notes & dark mode' },
+        { pkg: 'com.neonhoverrush.runner3d', name: 'Neon HoverRush 3D', pl: 'Słoneczny runner 3D na deskolotce', en: 'Sunny 3D hoverboard endless runner' },
+        { pkg: 'com.turbobot.dash3d', name: 'TurboBot Dash 3D', pl: 'Bieg robotem 3D po podniebnych mostach', en: '3D sky-bridge robot runner' },
+        { pkg: 'com.dunesprint.rally3d', name: 'Dune Sprint 3D', pl: 'Rajd buggy 3D po pustynnych kanionach', en: '3D desert canyon buggy rally runner' },
+        { pkg: 'com.mooncakedash.festival3d', name: 'Mooncake Dash 3D', pl: 'Kolorowy runner 3D z Księżycowym Królikiem', en: 'Mid-Autumn Festival 3D Moon Bunny runner' },
+      ];
+
+      const ALL = [...APPS_AI, ...APPS_GAMES];
+      const KEY = 'sparkrush_tested_v1';
+      let lang = (navigator.language || 'pl').toLowerCase().startsWith('pl') ? 'pl' : 'en';
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+
+      function saveDone() {
+        try { localStorage.setItem(KEY, JSON.stringify(doneMap)); } catch {}
+      }
+
+      function renderCard(app) {
+        const isDone = Boolean(doneMap[app.pkg]);
+        const joinUrl = `https://play.google.com/apps/testing/${app.pkg}`;
+        const playUrl = `https://play.google.com/store/apps/details?id=${app.pkg}`;
+        const el = document.createElement('div');
+        el.className = 'card' + (isDone ? ' done' : '');
+        el.innerHTML = `
+          <div class="card-top">
+            <div>
+              <div class="app-name">${app.name}</div>
+              <div class="app-desc">${lang === 'pl' ? app.pl : app.en}</div>
+            </div>
+            <button class="chk ${isDone ? 'on' : ''}">${isDone ? '✓ OK' : (lang === 'pl' ? 'Oznacz' : 'Done')}</button>
+          </div>
+          <div class="actions">
+            <a class="btn btn-join" href="${joinUrl}" target="_blank" rel="noopener">${lang === 'pl' ? '1. Zostań testerem' : '1. Join on Web'}</a>
+            <a class="btn btn-play" href="${playUrl}" target="_blank" rel="noopener">${lang === 'pl' ? '2. Google Play' : '2. Google Play'}</a>
+          </div>
+        `;
+        el.querySelector('.chk').onclick = () => {
+          doneMap[app.pkg] = !doneMap[app.pkg];
+          saveDone();
+          render();
+        };
+        el.querySelector('.btn-join').onclick = () => {
+          doneMap[app.pkg] = true;
+          saveDone();
+          setTimeout(render, 200);
+        };
+        return el;
+      }
+
+      function render() {
+        const isPl = lang === 'pl';
+        document.getElementById('langToggle').textContent = isPl ? 'EN' : 'PL';
+        document.getElementById('heroSub').textContent = isPl
+          ? 'Dziękujemy za pomoc w testach zamkniętych Google Play! Po dodaniu Twojego adresu Gmail do listy testerów kliknij poniższe linki:'
+          : 'Thanks for helping with Google Play Closed Testing! Once your Gmail is added to the tester list, join and install below (happy to test your app back!):';
+        document.getElementById('stepsBox').innerHTML = isPl
+          ? `<div class="step"><strong>Krok 1 — Twój Gmail</strong>Wyślij swój adres Gmail na robtrumedia@gmail.com (dodamy go raz do wszystkich 15 apek).</div>
+             <div class="step"><strong>Krok 2 — Zostań testerem</strong>Kliknij „1. Zostań testerem” przy każdej apce i potwierdź „Become a tester”.</div>
+             <div class="step"><strong>Krok 3 — Zainstaluj (14 dni)</strong>Kliknij „2. Google Play”, zainstaluj i zostaw na telefonie przez 14 dni.</div>`
+          : `<div class="step"><strong>Step 1 — Your Gmail</strong>Send your Gmail to robtrumedia@gmail.com (one list unlocks all 15 apps).</div>
+             <div class="step"><strong>Step 2 — Join on Web</strong>Tap "1. Join on Web" on each app and click "Become a tester".</div>
+             <div class="step"><strong>Step 3 — Install (14 days)</strong>Tap "2. Google Play", install and keep installed for 14 days.</div>`;
+
+        document.getElementById('hAi').textContent = isPl ? '🤖 Aplikacje AI i Narzędzia (6)' : '🤖 AI & Utility Apps (6)';
+        document.getElementById('hGames').textContent = isPl ? '🎮 Gry 2D i 3D (9)' : '🎮 2D & 3D Games (9)';
+
+        const gAi = document.getElementById('gridAi');
+        const gGames = document.getElementById('gridGames');
+        gAi.innerHTML = '';
+        gGames.innerHTML = '';
+        APPS_AI.forEach((a) => gAi.appendChild(renderCard(a)));
+        APPS_GAMES.forEach((a) => gGames.appendChild(renderCard(a)));
+
+        const count = ALL.filter((a) => doneMap[a.pkg]).length;
+        document.getElementById('progText').textContent = isPl
+          ? `Dołączono: ${count} / ${ALL.length}`
+          : `Joined: ${count} / ${ALL.length}`;
+        document.getElementById('barFill').style.width = `${Math.round((count / ALL.length) * 100)}%`;
+      }
+
+      document.getElementById('langToggle').onclick = () => {
+        lang = lang === 'pl' ? 'en' : 'pl';
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>
