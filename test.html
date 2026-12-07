@@ -221,13 +221,13 @@
         const isPl = lang === 'pl';
         document.getElementById('langToggle').textContent = isPl ? 'EN' : 'PL';
         document.getElementById('heroSub').textContent = isPl
-          ? 'Dziękujemy za pomoc w testach zamkniętych Google Play! Po dodaniu Twojego adresu Gmail do listy testerów kliknij poniższe linki:'
-          : 'Thanks for helping with Google Play Closed Testing! Once your Gmail is added to the tester list, join and install below (happy to test your app back!):';
+          ? 'Dziękujemy za pomoc w testach zamkniętych Google Play! Dołącz raz do naszej grupy Google, a automatycznie odblokujesz wszystkie 15 aplikacji:'
+          : 'Thanks for helping with Google Play Closed Testing! Join our Google Group once to unlock all 15 apps (happy to test your app back!):';
         document.getElementById('stepsBox').innerHTML = isPl
-          ? `<div class="step"><strong>Krok 1 — Twój Gmail</strong>Wyślij swój adres Gmail na robtrumedia@gmail.com (dodamy go raz do wszystkich 15 apek).</div>
+          ? `<div class="step"><strong>Krok 1 — Dołącz do grupy Google</strong>Kliknij poniżej i wybierz „Dołącz do grupy” (odblokuje wszystkie 15 apek naraz):<br/><a class="btn btn-join" style="display:inline-block;margin-top:8px;padding:7px 14px" href="https://groups.google.com/g/sparkrush-testers" target="_blank" rel="noopener">👉 Dołącz do SparkRush Testers</a></div>
              <div class="step"><strong>Krok 2 — Zostań testerem</strong>Kliknij „1. Zostań testerem” przy każdej apce i potwierdź „Become a tester”.</div>
              <div class="step"><strong>Krok 3 — Zainstaluj (14 dni)</strong>Kliknij „2. Google Play”, zainstaluj i zostaw na telefonie przez 14 dni.</div>`
-          : `<div class="step"><strong>Step 1 — Your Gmail</strong>Send your Gmail to robtrumedia@gmail.com (one list unlocks all 15 apps).</div>
+          : `<div class="step"><strong>Step 1 — Join Google Group</strong>Click below and tap "Join group" (unlocks all 15 apps automatically):<br/><a class="btn btn-join" style="display:inline-block;margin-top:8px;padding:7px 14px" href="https://groups.google.com/g/sparkrush-testers" target="_blank" rel="noopener">👉 Join SparkRush Testers</a></div>
              <div class="step"><strong>Step 2 — Join on Web</strong>Tap "1. Join on Web" on each app and click "Become a tester".</div>
              <div class="step"><strong>Step 3 — Install (14 days)</strong>Tap "2. Google Play", install and keep installed for 14 days.</div>`;
 
