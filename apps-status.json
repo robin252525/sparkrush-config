@@ -1,0 +1,22 @@
+{
+  "updatedAt": "2026-12-07T09:00:00Z",
+  "globalEnabled": true,
+  "apps": {
+    "com.mergeflow.game2048": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.cubecascade.puzzle": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.neonhoverrush.runner3d": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.turbobot.dash3d": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.dunesprint.rally3d": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.mooncakedash.festival3d": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.blockpop": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.colorpour": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.zensudoku": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.quickqr": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.routeflow": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.floorcraft3d": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.studyspark": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.fridgechef": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.voiceflow": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" },
+    "com.sparkrush.docsnap": { "enabled": true, "latestVersionCode": 2, "minVersionCode": 1, "latestVersionName": "1.1.0" }
+  }
+}
