@@ -105,7 +105,9 @@
         transition: border-color 0.15s ease, opacity 0.15s ease;
       }
       .card.done { border-color: rgba(52, 211, 153, 0.55); opacity: 0.82; }
-      .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+      .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+      .app-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .app-icon { width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
       .app-name { font-weight: 800; font-size: 0.98rem; }
       .app-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
       .chk {
@@ -237,25 +239,25 @@
       const qrFile = (name) => `./qr/${name}.svg`;
 
       const APPS_AI = [
-        { pkg: 'com.sparkrush.chinatalk', name: 'Innea AI', pl: 'Translator 6 języków 100% OFFLINE + Słuchawki + Samouczek', en: '100% Offline 6-language translator + Earbuds + Voice Tutor' },
-        { pkg: 'com.sparkrush.floorcraft3d', name: 'FloorCraft 3D', pl: 'Rzuty 2D/3D mieszkań ze szkicu + Spacer 3D', en: '2D sketch to 3D apartment + 3D walkthrough' },
-        { pkg: 'com.sparkrush.routeflow', name: 'RouteFlow AI', pl: 'Optymalizator trasy ze zdjęcia listy + Google Maps', en: 'AI photo-to-route optimizer + Google Maps' },
-        { pkg: 'com.sparkrush.studyspark', name: 'StudySpark AI', pl: 'Zdjęcie notatek → fiszki i quiz ABCD', en: 'Notes photo → flashcards & quizzes' },
-        { pkg: 'com.sparkrush.fridgechef', name: 'FridgeChef AI', pl: 'Zdjęcie lodówki → 3 szybkie przepisy + minutnik', en: 'Fridge photo → 3 quick recipes + timer' },
-        { pkg: 'com.sparkrush.voiceflow', name: 'VoiceFlow AI', pl: 'Nagraj myśl głosem → notatka i zadania AI', en: 'Voice thoughts → structured notes & tasks' },
-        { pkg: 'com.sparkrush.docsnap', name: 'DocSnap AI', pl: 'Skaner umów i pism: terminy, kwoty, pułapki', en: 'Document scanner: dates, amounts & red flags' },
+        { slug: 'chinatalk-ai', pkg: 'com.sparkrush.chinatalk', name: 'Innea AI', pl: 'Translator 6 języków 100% OFFLINE + Słuchawki + Samouczek', en: '100% Offline 6-language translator + Earbuds + Voice Tutor' },
+        { slug: 'floorcraft-3d', pkg: 'com.sparkrush.floorcraft3d', name: 'FloorCraft 3D', pl: 'Rzuty 2D/3D mieszkań ze szkicu + Spacer 3D', en: '2D sketch to 3D apartment + 3D walkthrough' },
+        { slug: 'routeflow-ai', pkg: 'com.sparkrush.routeflow', name: 'RouteFlow AI', pl: 'Optymalizator trasy ze zdjęcia listy + Google Maps', en: 'AI photo-to-route optimizer + Google Maps' },
+        { slug: 'study-buddy-ai', pkg: 'com.sparkrush.studyspark', name: 'StudySpark AI', pl: 'Zdjęcie notatek → fiszki i quiz ABCD', en: 'Notes photo → flashcards & quizzes' },
+        { slug: 'fridge-chef-ai', pkg: 'com.sparkrush.fridgechef', name: 'FridgeChef AI', pl: 'Zdjęcie lodówki → 3 szybkie przepisy + minutnik', en: 'Fridge photo → 3 quick recipes + timer' },
+        { slug: 'voice-organizer-ai', pkg: 'com.sparkrush.voiceflow', name: 'VoiceFlow AI', pl: 'Nagraj myśl głosem → notatka i zadania AI', en: 'Voice thoughts → structured notes & tasks' },
+        { slug: 'doc-assistant-ai', pkg: 'com.sparkrush.docsnap', name: 'DocSnap AI', pl: 'Skaner umów i pism: terminy, kwoty, pułapki', en: 'Document scanner: dates, amounts & red flags' },
       ];
 
       const APPS_GAMES = [
-        { pkg: 'com.mergeflow.game2048', name: 'MergeFlow 2048', pl: 'Płynne 2048 (60 FPS) z trybem Classic i Plus', en: 'Smooth 60 FPS 2048 with Classic & Plus' },
-        { pkg: 'com.cubecascade.puzzle', name: 'CubeCascade', pl: 'Układanka 60 FPS z kaskadami kostek 3D', en: '60 FPS sliding block cascade puzzle' },
-        { pkg: 'com.sparkrush.blockpop', name: 'BlockPop 8×8', pl: 'Klasyczna układanka klockowa 8×8 offline', en: 'Classic 8×8 block puzzle offline' },
-        { pkg: 'com.sparkrush.colorpour', name: 'ColorPour Sort', pl: 'Sortowanie kolorowych płynów w probówkach', en: 'Relaxing water sort glass tube puzzle' },
-        { pkg: 'com.sparkrush.zensudoku', name: 'ZenSudoku', pl: 'Sudoku 9×9: 4 poziomy, notatki i tryb nocny', en: '9×9 Sudoku with 4 levels, notes & dark mode' },
-        { pkg: 'com.neonhoverrush.runner3d', name: 'Neon HoverRush 3D', pl: 'Słoneczny runner 3D na deskolotce', en: 'Sunny 3D hoverboard endless runner' },
-        { pkg: 'com.turbobot.dash3d', name: 'TurboBot Dash 3D', pl: 'Bieg robotem 3D po podniebnych mostach', en: '3D sky-bridge robot runner' },
-        { pkg: 'com.dunesprint.rally3d', name: 'Dune Sprint 3D', pl: 'Rajd buggy 3D po pustynnych kanionach', en: '3D desert canyon buggy rally runner' },
-        { pkg: 'com.mooncakedash.festival3d', name: 'Mooncake Dash 3D', pl: 'Kolorowy runner 3D z Księżycowym Królikiem', en: 'Mid-Autumn Festival 3D Moon Bunny runner' },
+        { slug: 'mergeflow-2048', pkg: 'com.mergeflow.game2048', name: 'MergeFlow 2048', pl: 'Płynne 2048 (60 FPS) z trybem Classic i Plus', en: 'Smooth 60 FPS 2048 with Classic & Plus' },
+        { slug: 'cubecascade', pkg: 'com.cubecascade.puzzle', name: 'CubeCascade', pl: 'Układanka 60 FPS z kaskadami kostek 3D', en: '60 FPS sliding block cascade puzzle' },
+        { slug: 'blockpop-8x8', pkg: 'com.sparkrush.blockpop', name: 'BlockPop 8×8', pl: 'Klasyczna układanka klockowa 8×8 offline', en: 'Classic 8×8 block puzzle offline' },
+        { slug: 'colorpour-sort', pkg: 'com.sparkrush.colorpour', name: 'ColorPour Sort', pl: 'Sortowanie kolorowych płynów w probówkach', en: 'Relaxing water sort glass tube puzzle' },
+        { slug: 'zensudoku', pkg: 'com.sparkrush.zensudoku', name: 'ZenSudoku', pl: 'Sudoku 9×9: 4 poziomy, notatki i tryb nocny', en: '9×9 Sudoku with 4 levels, notes & dark mode' },
+        { slug: 'neon-hoverrush', pkg: 'com.neonhoverrush.runner3d', name: 'Neon HoverRush 3D', pl: 'Słoneczny runner 3D na deskolotce', en: 'Sunny 3D hoverboard endless runner' },
+        { slug: 'turbobot-dash', pkg: 'com.turbobot.dash3d', name: 'TurboBot Dash 3D', pl: 'Bieg robotem 3D po podniebnych mostach', en: '3D sky-bridge robot runner' },
+        { slug: 'dune-sprint', pkg: 'com.dunesprint.rally3d', name: 'Dune Sprint 3D', pl: 'Rajd buggy 3D po pustynnych kanionach', en: '3D desert canyon buggy rally runner' },
+        { slug: 'mooncake-dash', pkg: 'com.mooncakedash.festival3d', name: 'Mooncake Dash 3D', pl: 'Kolorowy runner 3D z Księżycowym Królikiem', en: 'Mid-Autumn Festival 3D Moon Bunny runner' },
       ];
 
       const ALL = [...APPS_AI, ...APPS_GAMES];
@@ -287,9 +289,12 @@
         el.className = 'card' + (isDone ? ' done' : '');
         el.innerHTML = `
           <div class="card-top">
-            <div>
-              <div class="app-name">${app.name}</div>
-              <div class="app-desc">${lang === 'pl' ? app.pl : app.en}</div>
+            <div class="app-head">
+              <img class="app-icon" src="./icons/${app.slug}.png" alt="${app.name}" loading="lazy" />
+              <div>
+                <div class="app-name">${app.name}</div>
+                <div class="app-desc">${lang === 'pl' ? app.pl : app.en}</div>
+              </div>
             </div>
             <button class="chk ${isDone ? 'on' : ''}">${isDone ? '✓ OK' : (lang === 'pl' ? 'Oznacz' : 'Done')}</button>
           </div>
