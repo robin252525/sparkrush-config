@@ -234,8 +234,7 @@
 
     <script>
       const GROUP_URL = 'https://groups.google.com/g/sparkrush-testers';
-      const qrSrc = (url, size = 180) =>
-        `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=6&data=${encodeURIComponent(url)}`;
+      const qrFile = (name) => `./qr/${name}.svg`;
 
       const APPS_AI = [
         { pkg: 'com.sparkrush.chinatalk', name: 'Innea AI', pl: 'Translator 6 języków 100% OFFLINE + Słuchawki + Samouczek', en: '100% Offline 6-language translator + Earbuds + Voice Tutor' },
@@ -270,10 +269,10 @@
       }
 
       const modal = document.getElementById('qrModal');
-      function openQrModal(title, sub, url) {
+      function openQrModal(title, sub, url, qrImgSrc) {
         document.getElementById('qrModalTitle').textContent = title;
         document.getElementById('qrModalSub').textContent = sub;
-        document.getElementById('qrModalImg').src = qrSrc(url, 280);
+        document.getElementById('qrModalImg').src = qrImgSrc;
         document.getElementById('qrModalLink').href = url;
         modal.classList.add('open');
       }
@@ -300,11 +299,11 @@
           </div>
           <div class="qr-pair">
             <div class="qr-box qr-join" title="Click to enlarge">
-              <img loading="lazy" src="${qrSrc(joinUrl, 160)}" alt="QR Join ${app.name}" />
+              <img loading="lazy" src="${qrFile(app.pkg + '-join')}" alt="QR Join ${app.name}" />
               <span class="qr-lbl">${lang === 'pl' ? 'QR: 1. Dołącz (Web)' : 'QR: 1. Join on Web'}</span>
             </div>
             <div class="qr-box qr-play" title="Click to enlarge">
-              <img loading="lazy" src="${qrSrc(playUrl, 160)}" alt="QR Play ${app.name}" />
+              <img loading="lazy" src="${qrFile(app.pkg + '-play')}" alt="QR Play ${app.name}" />
               <span class="qr-lbl">${lang === 'pl' ? 'QR: 2. Pobierz z Play' : 'QR: 2. Google Play'}</span>
             </div>
           </div>
@@ -320,9 +319,9 @@
           setTimeout(render, 200);
         };
         el.querySelector('.qr-join').onclick = () =>
-          openQrModal(`${app.name} — 1. Join`, lang === 'pl' ? 'Zeskanuj telefonem, aby zostać testerem' : 'Scan with phone to opt in as tester', joinUrl);
+          openQrModal(`${app.name} — 1. Join`, lang === 'pl' ? 'Zeskanuj telefonem, aby zostać testerem' : 'Scan with phone to opt in as tester', joinUrl, qrFile(app.pkg + '-join'));
         el.querySelector('.qr-play').onclick = () =>
-          openQrModal(`${app.name} — 2. Google Play`, lang === 'pl' ? 'Zeskanuj telefonem, aby pobrać ze Sklepu Play' : 'Scan with phone to install from Google Play', playUrl);
+          openQrModal(`${app.name} — 2. Google Play`, lang === 'pl' ? 'Zeskanuj telefonem, aby pobrać ze Sklepu Play' : 'Scan with phone to install from Google Play', playUrl, qrFile(app.pkg + '-play'));
         return el;
       }
 
@@ -337,7 +336,7 @@
                <strong>Krok 1 — Dołącz do grupy Google</strong>
                Kliknij lub zeskanuj QR (odblokuje wszystkie ${ALL.length} apek):
                <div class="step-qr-row">
-                 <img class="qr-thumb" id="groupQr" src="${qrSrc(GROUP_URL, 160)}" alt="QR SparkRush Testers" title="Powiększ QR" />
+                 <img class="qr-thumb" id="groupQr" src="${qrFile('group')}" alt="QR SparkRush Testers" title="Powiększ QR" />
                  <a class="btn btn-join" style="padding:8px 10px" href="${GROUP_URL}" target="_blank" rel="noopener">👉 Dołącz do grupy</a>
                </div>
              </div>
@@ -347,7 +346,7 @@
                <strong>Step 1 — Join Google Group</strong>
                Tap or scan QR (unlocks all ${ALL.length} apps automatically):
                <div class="step-qr-row">
-                 <img class="qr-thumb" id="groupQr" src="${qrSrc(GROUP_URL, 160)}" alt="QR SparkRush Testers" title="Enlarge QR" />
+                 <img class="qr-thumb" id="groupQr" src="${qrFile('group')}" alt="QR SparkRush Testers" title="Enlarge QR" />
                  <a class="btn btn-join" style="padding:8px 10px" href="${GROUP_URL}" target="_blank" rel="noopener">👉 Join Group</a>
                </div>
              </div>
@@ -355,7 +354,7 @@
              <div class="step"><strong>Step 3 — Install (14 days)</strong>Scan "QR: 2. Google Play", install on Android and keep for 14 days.</div>`;
 
         document.getElementById('groupQr').onclick = () =>
-          openQrModal('SparkRush Testers — Google Group', isPl ? 'Zeskanuj, aby dołączyć do grupy testerów' : 'Scan to join SparkRush Testers Google Group', GROUP_URL);
+          openQrModal('SparkRush Testers — Google Group', isPl ? 'Zeskanuj, aby dołączyć do grupy testerów' : 'Scan to join SparkRush Testers Google Group', GROUP_URL, qrFile('group'));
 
         document.getElementById('hAi').textContent = isPl ? `🤖 Aplikacje AI i Narzędzia (${APPS_AI.length})` : `🤖 AI & Utility Apps (${APPS_AI.length})`;
         document.getElementById('hGames').textContent = isPl ? `🎮 Gry 2D i 3D (${APPS_GAMES.length})` : `🎮 2D & 3D Games (${APPS_GAMES.length})`;
